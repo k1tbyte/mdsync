@@ -1,18 +1,19 @@
-.workspace-leaf-content[data-type="mdsync-source-control"]
-	.view-content.mdsync-source-control {
+.workspace-leaf-content[data-type="mdsync-source-control"] > .view-content {
+	position: relative;
+}
+
+/* Over the whole view: Obsidian pads it by its own bars, and the lists scroll under those. */
+.mdsync-source-control {
+	/* What the view sits on, for bars over it: a sidebar paints secondary, a tab primary. */
+	--mdsync-view-bg: var(--background-primary);
+	position: absolute;
+	inset: 0;
 	display: flex;
 	flex-direction: column;
 	/* The scrollbar sits at the edge; the panel keeps the gutter. */
 	padding: var(--size-4-3) 0 0 var(--size-4-3);
-	position: relative;
-	height: 100%;
 	overflow: hidden;
 	container-type: inline-size;
-}
-
-/* What the view sits on, for bars over it: a sidebar paints secondary, a tab primary. */
-.mdsync-source-control {
-	--mdsync-view-bg: var(--background-primary);
 }
 
 :is(.mod-sidedock, .workspace-drawer) .mdsync-source-control {

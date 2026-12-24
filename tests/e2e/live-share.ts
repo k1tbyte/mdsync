@@ -59,8 +59,9 @@ await runSharing(
 					const note = rows["Shared/Team/plan.md"].selfEl;
 					const root = rows["Shared/Team"].selfEl;
 					return [
-						note.querySelector(".mdsync-people-badge .mdsync-avatar")
-							?.textContent,
+						note
+							.querySelector(".mdsync-people-badge .mdsync-avatar")
+							?.getAttribute("data-initial"),
 						root.querySelector(".mdsync-share-badge.is-joined")?.textContent,
 					];
 				},
@@ -80,9 +81,9 @@ await runSharing(
 					const rows =
 						app.workspace.getLeavesOfType("file-explorer")[0].view.fileItems;
 					rows["Shared/Team"].setCollapsed(true, false);
-					return rows["Shared/Team"].selfEl.querySelector(
-						".mdsync-people-badge .mdsync-avatar",
-					)?.textContent;
+					return rows["Shared/Team"].selfEl
+						.querySelector(".mdsync-people-badge .mdsync-avatar")
+						?.getAttribute("data-initial");
 				},
 				(face) => face === "O",
 			),
@@ -120,7 +121,7 @@ await runSharing(
 					return [
 						header?.querySelector(".mdsync-live-dot")?.className,
 						[...(header?.querySelectorAll(".mdsync-avatar") ?? [])].map(
-							(face) => face.textContent,
+							(face) => face.getAttribute("data-initial"),
 						),
 					];
 				},

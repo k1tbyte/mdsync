@@ -61,7 +61,7 @@ export function mountVirtualList(
 			if (index >= first && index <= last) continue;
 			// Unmounting the row a keyboard user is standing on drops focus to
 			// the body. It stays until they move off it.
-			if (el.contains(document.activeElement)) continue;
+			if (el.contains(el.doc.activeElement)) continue;
 			el.remove();
 			mounted.delete(index);
 		}

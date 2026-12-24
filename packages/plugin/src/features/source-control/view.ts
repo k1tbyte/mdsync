@@ -14,6 +14,7 @@ import { HistoryTab } from "./history/history-tab";
 import type { SourceControlHost } from "./host";
 import { TimelineTab } from "./timeline/timeline-tab";
 import { TrashTab } from "./trash/trash-tab";
+import { tuckBarsOnScroll } from "./tuck-bars";
 
 const ESourceTab = {
 	Changes: "changes",
@@ -77,7 +78,8 @@ export class SourceControlView extends ItemView {
 	}
 
 	getDisplayText(): string {
-		return "MDSync source control";
+		// A phone names the view on a button with room for one word.
+		return Platform.isPhone ? "MDSync" : "MDSync source control";
 	}
 
 	getIcon(): string {
@@ -118,9 +120,8 @@ export class SourceControlView extends ItemView {
 				this.render(this.plugin.controller.getSnapshot(), true);
 			}),
 		);
-		this.root = this.contentEl;
-		this.root.empty();
-		this.root.addClass("mdsync-source-control");
+		this.contentEl.empty();
+		this.root = this.contentEl.createDiv({ cls: "mdsync-source-control" });
 		this.render(this.plugin.controller.getSnapshot(), true);
 		redrawOnPhoneChange(this, () =>
 			this.render(this.plugin.controller.getSnapshot(), true),
@@ -272,6 +273,7 @@ export class SourceControlView extends ItemView {
 		panel.id = SOURCE_TAB_PANEL_ID;
 		panel.setAttr("role", "tabpanel");
 		panel.setAttr("aria-labelledby", `mdsync-source-tab-${this.tab}`);
+		if (Platform.isPhone) tuckBarsOnScroll(panel);
 		return panel;
 	}
 

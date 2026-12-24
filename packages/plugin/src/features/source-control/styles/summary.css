@@ -79,7 +79,7 @@
 	gap: var(--size-4-2);
 }
 
-/* A phone's Push and Pull, docked under the thumb down to the screen edge, behind the floating toolbar. */
+/* A phone's Push and Pull, docked under the thumb down to the screen edge, behind Obsidian's own floating bar. */
 .mdsync-sync-summary-buttons.is-docked {
 	position: absolute;
 	right: 0;
@@ -87,7 +87,7 @@
 	left: 0;
 	z-index: 3;
 	padding: var(--size-4-3) var(--size-4-3)
-		calc(var(--size-4-3) + var(--view-bottom-spacing, 0px));
+		calc(var(--size-4-3) + var(--mdsync-bottom-clearance));
 	border-top: 1px solid var(--background-modifier-border);
 	background: var(--mdsync-view-bg);
 }
@@ -364,13 +364,18 @@
 	margin: 0;
 }
 
-/* Room kept under the lists whether or not the bar shows, so ticking a box never moves them and the last row scrolls clear of the bar. */
+/* Room kept under the lists whether or not the bar shows, so ticking a box never moves them. */
 .mdsync-changes-panel,
 .mdsync-deleted-panel {
 	--mdsync-bar-room: 64px;
+}
+
+/* What scrolls: the last row clears our bar and Obsidian's. */
+.mdsync-changes-panel,
+.mdsync-history-list {
 	padding-bottom: calc(
-		var(--mdsync-bar-room) +
-		var(--mdsync-status-bar-clearance)
+		var(--mdsync-bar-room, var(--size-4-2)) +
+		var(--mdsync-bottom-clearance)
 	);
 }
 
@@ -378,7 +383,7 @@
 .mdsync-selection-bar {
 	position: absolute;
 	right: var(--size-4-3);
-	bottom: calc(var(--size-4-2) + var(--mdsync-status-bar-clearance));
+	bottom: calc(var(--size-4-2) + var(--mdsync-bottom-clearance));
 	left: var(--size-4-3);
 	z-index: 4;
 	display: flex;

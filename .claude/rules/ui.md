@@ -53,5 +53,9 @@ When one falls short, extend it in `core/ui` instead of writing a second.
 - A view that renders differently on a phone redraws when the class changes: `redrawOnPhoneChange`.
 - Windows rise as a bottom sheet (`mdsync-drawer`); while a field is typed in, the sheet scrolls whole (`is-typing`), the keyboard leaves little room.
 - A row keeps one fixed height on a phone: the size goes under the name, the menu shows the whole path, a cut path shows its end.
+- Obsidian 1.16 draws its header buttons, navigation bar and sidebar view switcher natively over the page (`body.has-native-chrome`, on by default), whether or not our view shows its header. Nothing tappable of ours goes into the `.view-header` row or the bottom without `--mdsync-bottom-clearance` (`core/ui/styles/tokens.css`), the one source of what covers a view's bottom; lists and bars run under those controls and pad by it. The diff puts its title into `.view-header-title` and its buttons below.
+- With it the sidebar is a window of its own: use `el.doc` / `el.win`, listen on the view's own container, never on `document`. Its menus are native and show an item's text alone.
+- Bottom bars of source control hide on the way down a list (`tuckBarsOnScroll`, `features/source-control/tuck-bars.ts`).
+- `pnpm e2e:phone` checks reach under stand-ins for the native controls; a new bar or header button joins its selectors.
 - A phone has no hover: what lives only behind a pointer or a hover also gets a command (`show-live-status`, `show-note-live-menu` in `app/commands.ts`).
 - A source-control leaf waits in the right sidebar on mobile (`keepInRightSidebar`, after onload: a reload gets its leaves back only then). Its back arrow closes the drawer and keeps the leaf.

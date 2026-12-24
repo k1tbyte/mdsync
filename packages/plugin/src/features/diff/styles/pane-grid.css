@@ -101,7 +101,7 @@ body.is-phone .mdsync-diff-view .is-fully-folded .cm-content {
 
 body.is-phone .mdsync-diff-view .mdsync-merge-editor-host .cm-content,
 body.is-phone .mdsync-diff-view .mdsync-compare-host .cm-content {
-	padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+	padding-bottom: calc(var(--size-4-4) + var(--mdsync-bottom-clearance));
 }
 
 .mdsync-merge-editor-host.is-local .cm-content,

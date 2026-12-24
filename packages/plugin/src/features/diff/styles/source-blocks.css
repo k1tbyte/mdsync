@@ -106,6 +106,7 @@ body.is-phone
 	gap: var(--size-4-2);
 	font-family: var(--font-monospace);
 	font-weight: 700;
+	white-space: nowrap;
 	text-transform: none;
 	letter-spacing: normal;
 }

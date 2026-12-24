@@ -7,7 +7,14 @@ const IDLE_AFTER_MS = 5 * 60_000;
 const IDLE_CHECK_MS = 30_000;
 /** Flicking through tabs announces only where it stops. */
 const SETTLE_MS = 400;
-const ACTIVITY = ["keydown", "pointerdown", "pointermove", "wheel"] as const;
+/** `click` for a phone's sidebar: a window of its own, whose clicks Obsidian relays to the main one. */
+const ACTIVITY = [
+	"keydown",
+	"pointerdown",
+	"pointermove",
+	"wheel",
+	"click",
+] as const;
 
 export interface HereWatch {
 	/** After the note setting changed. */

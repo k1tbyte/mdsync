@@ -17,6 +17,7 @@ export function installElementMethods(): void {
 		return node;
 	}
 	Object.assign(proto, {
+		doc: document,
 		createEl,
 		createDiv(this: HTMLElement, info?: ElementInfo) {
 			return createEl.call(this, "div", info);
@@ -29,6 +30,12 @@ export function installElementMethods(): void {
 		},
 		addClass(this: HTMLElement, cls: string) {
 			this.classList.add(cls);
+		},
+		removeClass(this: HTMLElement, cls: string) {
+			this.classList.remove(cls);
+		},
+		hasClass(this: HTMLElement, cls: string) {
+			return this.classList.contains(cls);
 		},
 		toggleClass(this: HTMLElement, cls: string, on: boolean) {
 			this.classList.toggle(cls, on);

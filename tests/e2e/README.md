@@ -7,6 +7,7 @@ Scenarios start and tear down real Obsidian, `wrangler dev`, headless Chrome and
 - Obsidian at the default Windows path, or set `OBSIDIAN_EXE`. macOS: `OBSIDIAN_EXE=/Applications/Obsidian.app/Contents/MacOS/Obsidian pnpm e2e:live`.
 - Chrome for links: `pnpm exec playwright-core install chromium-headless-shell` once (`links` can use installed Chrome).
 - Free ports: 8799 relay, 8801 WebDAV, 8802 S3, 9223/9224 CDP; overrides below. Each Obsidian needs a distinct CDP port. If startup reports a taken port, kill the leftover process tree; helpers refuse to drive stale processes.
+- `OBSIDIAN_ASAR=<user-data>/obsidian-<version>.asar` runs a newer app bundle than the installed one, for example the one Obsidian updated itself to.
 - Windows runs hidden via `hidden-desktop.ps1`; `E2E_VISIBLE=1` shows windows. `E2E_SHOTS=1` saves shots under artifacts/e2e-shots/ (history override below).
 
 Each Obsidian gets its own user-data dir and temp vault, trusts it and loads the built plugin. Native menus are disabled because they never reach the DOM. Relay storage is fresh per run, survives restarts within it, then is removed. Failures print the error stack and last 50 output lines per `spawnLogged` child.
@@ -31,6 +32,7 @@ Each Obsidian gets its own user-data dir and temp vault, trusts it and loads the
 | `pnpm e2e:live-into-share` | Sharing a live note's folder migrates both devices' rooms without duplicate edits |
 | `pnpm e2e:live-drawing` | Excalidraw (latest release cached in temp/e2e-plugins): concurrent shapes/deletion, pointer, zoom differences, disk sync with live off |
 | `pnpm e2e:history` | Six S3 pushes, pin, Timeline calendar/groups/session/filter, history settings and Activity card. Ports 8850, 9250; shots use `E2E_SHOTS_DIR` (default temp/e2e-shots) |
+| `pnpm e2e:phone` | Source control and diff at 390/320 px under stand-ins for Obsidian 1.16's native phone controls, and without them: every button in reach, bar hiding on scroll. Needs 1.16 or newer (`OBSIDIAN_ASAR`). Ports 9260, 8860; shots always saved |
 | `pnpm e2e:note-switch` | Slow read/focus change while switching shared live notes: text, change signs and live header stay with their note |
 
 ## Writing a scenario
@@ -46,4 +48,4 @@ Copy the plugin bundle (main.js, styles.css) and manifest.json into <Vault>/.obs
 
 ## Accepted limits
 
-- Phone layouts emulate widths, not iOS/Android devices.
+- Phone layouts emulate widths, not iOS/Android devices. The native controls of Obsidian 1.16 are stand-ins at Android's positions; iOS spacing follows the app's CSS and is unverified on a device.

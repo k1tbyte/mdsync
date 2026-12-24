@@ -1,4 +1,7 @@
-.workspace-leaf-content[data-type="mdsync-diff"] > .view-header {
+/* A phone keeps Obsidian's header: the app draws its buttons there, header or not. */
+body:not(.is-phone)
+	.workspace-leaf-content[data-type="mdsync-diff"]
+	> .view-header {
 	display: none;
 }
 

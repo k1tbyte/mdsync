@@ -55,9 +55,15 @@ export interface DiffHeaderActions {
 	goBack: () => void;
 }
 
+export interface FrameHosts {
+	header: HTMLElement;
+	/** In Obsidian's own header: takes the title on a phone, between the buttons it draws there. */
+	title: HTMLElement | null;
+	actionBar: HTMLElement;
+}
+
 export function renderDiffFrame(
-	header: HTMLElement,
-	actionBar: HTMLElement,
+	{ header, title, actionBar }: FrameHosts,
 	state: {
 		path: string;
 		paths: readonly string[];
@@ -91,7 +97,7 @@ export function renderDiffFrame(
 	};
 	// The panel's controls outlive the re-render; the keyboard stays on them.
 	const focused = header.doc.activeElement;
-	const hosts = renderDiffHeader(header, frame, actions);
+	const hosts = renderDiffHeader(header, title, frame, actions);
 	const hint =
 		(panel && model && hunkHintText({ model, historyChange, against })) || "";
 	const pending = renderActionBar(actionBar, { ...frame, hint }, actions);
@@ -126,6 +132,7 @@ export function refitDiffTitle(root: HTMLElement): void {
 
 function renderDiffHeader(
 	parent: HTMLElement,
+	titleHost: HTMLElement | null,
 	state: DiffHeaderState,
 	actions: DiffHeaderActions,
 ): Pick<PanelHosts, "info" | "controls"> {
@@ -136,7 +143,10 @@ function renderDiffHeader(
 		"Back to source control",
 		actions.goBack,
 	);
-	const title = parent.createDiv({ cls: "mdsync-diff-title" });
+	titleHost?.empty();
+	const title = (Platform.isPhone && titleHost ? titleHost : parent).createDiv({
+		cls: "mdsync-diff-title",
+	});
 	const path = renderPath(title, state.path);
 	path.addClass("mdsync-diff-path");
 	const name = path.querySelector<HTMLElement>(".mdsync-file-name");
@@ -163,6 +173,7 @@ function renderDiffHeader(
 	if (!state.isEditing && state.position) {
 		const { index, total } = state.position;
 		const nav = parent.createDiv({ cls: "mdsync-diff-file-nav" });
+		if (Platform.isPhone) controls.before(nav);
 		appendIconButton(
 			nav,
 			"chevron-left",
@@ -171,7 +182,7 @@ function renderDiffHeader(
 		).disabled = index === 0;
 		nav.createSpan({
 			cls: "mdsync-diff-file-position",
-			text: `File ${index + 1} of ${total}`,
+			text: `${Platform.isPhone ? "" : "File "}${index + 1} of ${total}`,
 		});
 		appendIconButton(
 			nav,

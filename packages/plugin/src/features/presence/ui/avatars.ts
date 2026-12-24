@@ -12,7 +12,8 @@ export function renderAvatar(
 ): HTMLElement {
 	const avatar = parent.createSpan({
 		cls: "mdsync-avatar",
-		text: initialOf(person.name),
+		// Drawn by CSS: a native menu shows an item's text alone, and would read "A Alex".
+		attr: { "data-initial": initialOf(person.name) },
 	});
 	avatar.setCssProps({ "--mdsync-person": personColor(person.key) });
 	avatar.toggleClass("is-idle", person.idle);

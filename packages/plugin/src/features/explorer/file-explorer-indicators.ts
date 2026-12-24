@@ -23,6 +23,8 @@ export function registerFileExplorerIndicators(
 	let rowsChanged = false;
 	let observer: MutationObserver | null = null;
 	let observedContainer: HTMLElement | null = null;
+	let taps: AbortController | null = null;
+	const onBadge = badgeActivation(plugin);
 	const links = new LinkScan(plugin.app.vault.adapter, {
 		enabled: () => plugin.settings.ignoreSymlinks,
 		explorer: () =>
@@ -62,8 +64,18 @@ export function registerFileExplorerIndicators(
 		const container = readFileExplorerContainer(plugin.app.workspace);
 		if (container === observedContainer) return;
 		observer?.disconnect();
+		taps?.abort();
 		observedContainer = container;
 		if (!container) return;
+		taps = new AbortController();
+		// On the explorer, not `document`: a phone's sidebar may live in a window of its own.
+		// Capturing: the explorer would fold the folder before a bubbling handler ran.
+		for (const type of ["click", "keydown"] as const) {
+			container.addEventListener(type, onBadge, {
+				capture: true,
+				signal: taps.signal,
+			});
+		}
 		observer = new MutationObserver((records) => {
 			if (hasExternalMutation(records)) schedule(true);
 		});
@@ -75,6 +87,7 @@ export function registerFileExplorerIndicators(
 		frame.cancel();
 		links.stop();
 		observer?.disconnect();
+		taps?.abort();
 		decorator.clear();
 	});
 
@@ -89,11 +102,6 @@ export function registerFileExplorerIndicators(
 	plugin.register(plugin.realtime.people.subscribe(() => schedule()));
 	plugin.register(plugin.unseen.subscribe(() => schedule()));
 	plugin.register(plugin.sharedLinks.subscribe(() => schedule()));
-	// Capturing: the explorer would fold the folder before a bubbling handler ran.
-	const onBadge = badgeActivation(plugin);
-	for (const type of ["click", "keydown"] as const) {
-		plugin.registerDomEvent(document, type, onBadge, { capture: true });
-	}
 	const invalidateLinks = (file: TAbstractFile, oldPath?: string): void => {
 		if (disposed) return;
 		links.invalidate(file.path);

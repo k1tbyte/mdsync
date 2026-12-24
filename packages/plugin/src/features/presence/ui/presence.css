@@ -25,6 +25,10 @@
 	text-box: trim-both cap alphabetic;
 }
 
+.mdsync-avatar[data-initial]::before {
+	content: attr(data-initial);
+}
+
 /* Overlap with a gap ring in the background colour, as faces do in a stack. */
 .mdsync-avatars .mdsync-avatar + .mdsync-avatar {
 	margin-left: calc(var(--size-4-1) * -1);
@@ -109,6 +113,21 @@ body.is-phone .mdsync-note-presence::after {
 	inset-inline: 0;
 	height: var(--mdsync-touch);
 	transform: translateY(-50%);
+}
+
+/* Obsidian 1.16's native interface hides these actions and draws its own over them: the pill stays, beside those. */
+body.is-phone.has-native-chrome .mdsync-note-presence {
+	position: absolute;
+	inset-inline-end: calc(
+		var(--native-header-actions-width, 0px) +
+		var(--size-4-1)
+	);
+	background-color: color-mix(
+		in srgb,
+		var(--mdsync-tone) 10%,
+		var(--background-primary)
+	);
+	visibility: visible;
 }
 
 .mdsync-note-lock {

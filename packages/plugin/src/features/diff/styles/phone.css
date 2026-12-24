@@ -1,23 +1,27 @@
 body.is-phone .mdsync-diff-view .mdsync-diff-header {
+	position: relative;
 	flex-wrap: wrap;
-	padding: var(--size-4-2) var(--size-4-3) 0;
+	gap: 0 var(--size-4-1);
+	padding: 0 var(--size-4-2);
 }
 
-body.is-phone .mdsync-diff-view .mdsync-diff-title {
+/* In Obsidian's header: the name, sliding when cut, over the folder and the status. */
+body.is-phone
+	.workspace-leaf-content[data-type="mdsync-diff"]
+	.view-header-title {
 	flex: 1 1 0;
 	min-width: 0;
 }
 
-/* The name, sliding when cut, over the folder and the status. */
-body.is-phone .mdsync-diff-view .mdsync-diff-title .mdsync-diff-path {
+body.is-phone .mdsync-diff-title .mdsync-diff-path {
 	display: grid;
-	flex: 1 1 0;
 	grid-template-columns: minmax(0, auto) minmax(0, auto);
 	justify-content: start;
-	gap: var(--size-4-2) var(--size-2-2);
+	gap: var(--size-2-1) var(--size-2-2);
+	line-height: var(--line-height-tight);
 }
 
-body.is-phone .mdsync-diff-view .mdsync-diff-path .mdsync-file-name {
+body.is-phone .mdsync-diff-title .mdsync-file-name {
 	grid-column: 1 / -1;
 }
 
@@ -41,9 +45,14 @@ body.is-phone .mdsync-diff-view .mdsync-pending-kind {
 	display: none;
 }
 
-/* Its own row under the title: no divider from what stood beside it on a desktop. */
+/* Two rows: Back, the files and the tools; then the changes with their own arrows. */
+body.is-phone .mdsync-diff-view .mdsync-diff-header > .mdsync-icon-btn {
+	margin-right: auto;
+}
+
 body.is-phone .mdsync-diff-view .mdsync-diff-file-nav {
-	flex-basis: 100%;
+	gap: 0;
+	margin-right: auto;
 	padding-left: 0;
 }
 
@@ -51,10 +60,25 @@ body.is-phone .mdsync-diff-view .mdsync-diff-file-nav::before {
 	display: none;
 }
 
+body.is-phone .mdsync-diff-view .mdsync-compare-controls {
+	gap: var(--size-4-1);
+}
+
+body.is-phone .mdsync-diff-view .mdsync-compare-nav {
+	position: absolute;
+	right: var(--size-4-2);
+	bottom: 0;
+	gap: 0;
+}
+
 body.is-phone .mdsync-diff-view .mdsync-diff-info {
+	display: flex;
 	order: 1;
 	flex: 1 1 100%;
-	padding: var(--size-4-1) var(--size-4-2) var(--size-4-3);
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var(--mdsync-touch);
+	padding: 0 calc(2 * var(--mdsync-touch)) 0 var(--size-4-2);
 	font-size: var(--font-ui-small);
 	color: var(--text-muted);
 }
@@ -69,34 +93,17 @@ body.is-phone .mdsync-diff-view .mdsync-compare-context {
 
 body.is-phone .mdsync-diff-view .mdsync-compare-info {
 	gap: var(--size-2-2);
-	flex-wrap: wrap;
 }
 
-/* Its native header is hidden, so the space Obsidian keeps for it goes too. */
-body.is-phone
-	.mod-root
-	.workspace-leaf-content[data-type="mdsync-diff"]
-	.view-content {
-	--view-top-spacing: var(--safe-area-inset-top);
-}
-
-/* At the thumb, under the panes, until the phone gets its own layout. */
+/* At the thumb, under the panes, behind Obsidian's own floating bar. */
 body.is-phone .mdsync-diff-view .mdsync-diff-action-bar {
 	order: 1;
+	gap: 0;
 	padding: var(--size-4-3) var(--size-4-4)
-		calc(var(--size-4-3) + env(safe-area-inset-bottom, 0px));
+		calc(var(--size-4-3) + var(--mdsync-bottom-clearance));
 	border-top: 1px solid var(--background-modifier-border);
 	border-bottom: none;
 	background: var(--background-secondary);
-}
-
-/* The floating navbar covers the bottom of the view. */
-body.is-phone.is-floating-nav .mdsync-diff-view .mdsync-diff-action-bar {
-	padding-bottom: calc(
-		var(--navbar-height) +
-		var(--navbar-bottom-offset) +
-		var(--size-4-2)
-	);
 }
 
 /* On a phone only buttons or a reason earn the bar. */
@@ -157,6 +164,18 @@ body.is-phone .mdsync-diff-view .mdsync-source-head {
 	min-height: var(--mdsync-touch);
 	box-sizing: border-box;
 	font-size: var(--font-ui-small);
+}
+
+/* No width of its own: a long label would widen every row of the panel with it. */
+body.is-phone .mdsync-diff-view .is-combined .mdsync-source-label {
+	width: 0;
+}
+
+/* The lines under the head count themselves; its label has no other room. */
+@container mdsync-diff (max-width: 370px) {
+	body.is-phone .mdsync-diff-view .mdsync-source-head .mdsync-counters {
+		display: none;
+	}
 }
 
 body.is-phone .mdsync-diff-view .mdsync-rail-btn {

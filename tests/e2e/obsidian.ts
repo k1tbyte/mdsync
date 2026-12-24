@@ -30,12 +30,15 @@ const PLUGIN_FILES = [
 ];
 const EXE =
 	process.env.OBSIDIAN_EXE ?? "C:\\Program Files\\Obsidian\\Obsidian.exe";
+/** An `obsidian-<version>.asar` newer than the installed app's own, from Obsidian's user-data dir. */
+const ASAR = process.env.OBSIDIAN_ASAR;
 const HIDDEN_DESKTOP = join(REPO, "tests/e2e/hidden-desktop.ps1");
 const APP_URL = "app://obsidian.md";
 const TRUST_BUTTON = /trust author and enable plugins/i;
 
 export interface Obsidian {
 	vault: string;
+	page: Page;
 	/** Runs in the renderer, where `app` is a global; `fn` cannot close over anything. */
 	evaluate: Page["evaluate"];
 	waitFor<T>(
@@ -68,6 +71,7 @@ export async function launchObsidian(options: {
 	const pluginDir = join(vault, ".obsidian", "plugins", "mdsync");
 	mkdirSync(pluginDir, { recursive: true });
 	mkdirSync(userData);
+	if (ASAR) copyFileSync(ASAR, join(userData, basename(ASAR)));
 	for (const file of PLUGIN_FILES) {
 		copyFileSync(join(REPO, file), join(pluginDir, basename(file)));
 	}
@@ -121,6 +125,7 @@ export async function launchObsidian(options: {
 		);
 		const obsidian: Obsidian = {
 			vault,
+			page,
 			evaluate: page.evaluate.bind(page),
 			waitFor: <T>(label: string, fn: () => T, accept: (value: T) => boolean) =>
 				poll(label, async () => {

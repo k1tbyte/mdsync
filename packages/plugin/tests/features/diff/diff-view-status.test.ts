@@ -46,7 +46,9 @@ async function open(fields: Partial<DiffTarget> = {}) {
 	const shown = { value: true };
 	Object.assign(view, {
 		contentEl: document.createElement("div"),
-		containerEl: { isShown: () => shown.value },
+		containerEl: Object.assign(document.createElement("div"), {
+			isShown: () => shown.value,
+		}),
 		target: { ...fileTarget("a.md"), ...fields },
 	});
 	await view.onOpen();

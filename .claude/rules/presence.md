@@ -36,7 +36,8 @@ Who is where, the note header, the file tree marks and the status surfaces. Mode
 
 ## Header and marks
 
-- The note header shows its live mark only after the room answers or `SETTLE_MS` passes (`features/note-header/note-presence.ts`), so switching notes never blinks through joining. A vault note shows none unless another device is in it or the relay has trouble. The header is its own button, not `clickable-icon`.
+- The note header shows its live mark only after the room answers or `SETTLE_MS` passes (`features/note-header/note-presence.ts`), so switching notes never blinks through joining. A vault note shows none unless another device is in it or the relay has trouble. The header is its own button, not `clickable-icon`; under Obsidian's native phone header, which hides the view actions, it stays visible beside the native ones (`features/presence/ui/presence.css`).
+- An avatar's initial is drawn from `data-initial` by CSS: as text, a native menu would read it before the name.
 - Scrollbar cursor ticks (`features/live/text/scroll-marks.ts`) scroll there, never follow.
 - A read-only share's lock is the editor's (`features/spaces/ui/read-only.ts`: CodeMirror `editable`/`readOnly`), shown in the header; drawings stay in Excalidraw's view mode, and only views put there by the lock are let out.
 - The tree's "new" dot (`features/presence/unseen.ts`, vault localStorage): a pull or auto-merge landing content another key published, past the space's first sync, marks those share files unseen unless active; opening clears it, renames and deletions follow it.

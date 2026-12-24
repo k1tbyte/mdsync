@@ -14,8 +14,16 @@ vi.mock("@/features/explorer/file-explorer-decorations", async (original) => ({
 	clearDecoration: vi.fn(),
 }));
 
-class FakeElement {
-	constructor(readonly path = "") {}
+const onBadge = vi.hoisted(() => vi.fn());
+vi.mock("@/features/explorer/file-explorer-badges", async (original) => ({
+	...(await original<object>()),
+	badgeActivation: () => onBadge,
+}));
+
+class FakeElement extends EventTarget {
+	constructor(readonly path = "") {
+		super();
+	}
 }
 
 const SPACES: Space[] = [VAULT_SPACE, { id: "own", root: "Team" }];
@@ -52,7 +60,6 @@ function tree() {
 	const cleanup: (() => void)[] = [];
 	const vaultEvents = new Map<string, (file: TAbstractFile) => void>();
 	const getFileByPath = vi.fn(base.app.vault.getFileByPath);
-	const registerDomEvent = vi.fn();
 	const plugin = Object.assign(base, {
 		ignoreState: { ignoredPaths, subscribe: ignoreEvents.subscribe },
 		realtime: {
@@ -77,7 +84,6 @@ function tree() {
 		},
 		register: (callback: () => void) => cleanup.push(callback),
 		registerEvent: () => {},
-		registerDomEvent,
 	}) as unknown as Plugin & PluginHost;
 	const statuses = new Map();
 	const controller = {
@@ -94,7 +100,7 @@ function tree() {
 		ignoreEvents,
 		peopleEvents,
 		getFileByPath,
-		registerDomEvent,
+		container: view.containerEl,
 		modify: (path: string) =>
 			vaultEvents.get("modify")?.({ path } as TAbstractFile),
 		dispose: () => {
@@ -125,6 +131,7 @@ beforeEach(() => {
 		},
 	);
 	vi.mocked(renderDecoration).mockClear();
+	onBadge.mockClear();
 });
 
 afterEach(() => {
@@ -133,17 +140,18 @@ afterEach(() => {
 });
 
 describe("the tree's indicators", () => {
-	it("captures badge clicks and key activation before the tree handles them", () => {
-		const { registerDomEvent } = tree();
+	it("takes badge clicks and keys in the tree itself, wherever its window is, until teardown", () => {
+		const { container, dispose } = tree();
+		const types = ["click", "keydown"];
+		const send = () => {
+			for (const type of types) container.dispatchEvent(new Event(type));
+		};
 
-		for (const type of ["click", "keydown"]) {
-			expect(registerDomEvent).toHaveBeenCalledWith(
-				document,
-				type,
-				expect.any(Function),
-				{ capture: true },
-			);
-		}
+		send();
+		expect(onBadge.mock.calls.map(([event]) => event.type)).toEqual(types);
+		dispose();
+		send();
+		expect(onBadge).toHaveBeenCalledTimes(types.length);
 	});
 
 	it("repaints after link changes without rebuilding the base", async () => {

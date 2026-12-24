@@ -21,12 +21,55 @@ body {
 	/* A person's ring with their initial: header, status bar, menus. */
 	--mdsync-avatar: 18px;
 
-	/* Obsidian's desktop status bar floats over the bottom right of the workspace. */
-	--mdsync-status-bar-clearance: 28px;
+	/* What Obsidian's own bars cover at the bottom of a view: on a desktop, its status bar. */
+	--mdsync-bottom-clearance: 28px;
 }
 
 body.is-mobile {
-	--mdsync-status-bar-clearance: 0px;
+	--mdsync-bottom-clearance: 0px;
+}
+
+/* The navigation bar over the main area; with the keyboard up it is gone. */
+body.is-phone.auto-full-screen {
+	--mdsync-bottom-clearance: max(
+		0px,
+		var(--navbar-height) -
+		var(--keyboard-height, 0px)
+	);
+}
+
+body.is-phone.is-floating-nav {
+	--mdsync-bottom-clearance: max(
+		0px,
+		var(--navbar-height) +
+		var(--navbar-bottom-offset) -
+		var(--keyboard-height, 0px)
+	);
+}
+
+/* An iPhone reports how high its native bar reaches. */
+body.is-phone.has-native-chrome:not(.is-android) {
+	--mdsync-bottom-clearance: max(
+		0px,
+		var(--native-toolbar-clearance, 76px) -
+		var(--keyboard-height, 0px)
+	);
+}
+
+/* A drawer ends above its own view switcher, unless the native interface (Obsidian 1.16) draws that over it. */
+.workspace-drawer {
+	--mdsync-bottom-clearance: 0px;
+}
+
+body.has-native-chrome .workspace-drawer.has-native-bottom-bar {
+	--mdsync-bottom-clearance: calc(var(--safe-area-inset-bottom) + 72px);
+}
+
+body.is-phone.has-native-chrome:not(.is-android) .workspace-drawer {
+	--mdsync-bottom-clearance: max(
+		var(--native-toolbar-clearance, 76px),
+		var(--keyboard-height, 0px)
+	);
 }
 
 /* Change states, one palette in every view whatever the theme's accents; `-rgb` for tints. */

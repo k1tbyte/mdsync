@@ -303,8 +303,12 @@ export class DiffView extends ItemView {
 		const { against, historyChange, historyLabel } = this.target;
 		const path = this.target.path ?? "";
 		renderDiffFrame(
-			header,
-			actionBar,
+			{
+				header,
+				title:
+					this.containerEl.querySelector<HTMLElement>(".view-header-title"),
+				actionBar,
+			},
 			{
 				path,
 				paths: getOrderedPaths(
