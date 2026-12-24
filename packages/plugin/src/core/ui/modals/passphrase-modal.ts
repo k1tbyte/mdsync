@@ -1,122 +1,115 @@
 import { type App, ButtonComponent, Modal, Setting } from "obsidian";
 
 import { weakPassphrase } from "@/core/crypto";
+import { errorMessage } from "@/core/shared";
 import { alertLine } from "../controls/alert-line";
 import { onEnter } from "../input/enter-key";
-import { type ModalHead, modalFooter, renderModalHead } from "../modal-frame";
+import {
+	type ModalHead,
+	modalFooter,
+	modalWarning,
+	renderModalHead,
+} from "../modal-frame";
+import { serial } from "../serial";
 
 import { openPromiseModal } from "./promise-modal";
 
-type Answer = (value: string | null) => void;
-
-function openFrame(
-	app: App,
-	answer: Answer,
-	head: ModalHead,
-	text: string,
-): { modal: Modal; finish: Answer } {
-	const modal = new Modal(app);
-	renderModalHead(modal, head);
-	modal.contentEl.createEl("p", { text });
-	return {
-		modal,
-		finish: (value) => {
-			answer(value);
-			modal.close();
-		},
-	};
+interface PasswordDialog<T> {
+	head: ModalHead;
+	text: string;
+	warning?: string;
+	/** One password field per label. */
+	fields: readonly string[];
+	confirm: string;
+	/** What it throws is shown under the fields, and the window stays open. */
+	submit: (values: string[]) => T | Promise<T>;
 }
 
-function passwordField(
-	modal: Modal,
-	label: string,
-	onChange: (value: string) => void,
-	onSubmit: () => void,
-): HTMLInputElement {
+/** Resolves to what `submit` returned, or null when dismissed. */
+export function openPasswordModal<T>(
+	app: App,
+	{ head, text, warning, fields, confirm, submit }: PasswordDialog<T>,
+): Promise<T | null> {
+	return openPromiseModal<T | null>((answer) => {
+		const modal = new Modal(app);
+		const { contentEl } = modal;
+		renderModalHead(modal, head);
+		contentEl.createEl("p", { text });
+		if (warning) modalWarning(contentEl, warning);
+		const say = (problem: string): void => {
+			error.setText(problem);
+			error.hidden = !problem;
+		};
+		const finish = serial(async () => {
+			say("");
+			button.setDisabled(true);
+			try {
+				answer(await submit(inputs.map(({ value }) => value)));
+				modal.close();
+			} catch (err) {
+				say(errorMessage(err));
+			} finally {
+				button.setDisabled(false);
+			}
+		});
+		const inputs = fields.map((label, i) => {
+			const input = passwordField(contentEl, label);
+			onEnter(input, () =>
+				i < fields.length - 1 && input.value
+					? inputs[i + 1]?.focus()
+					: finish(),
+			);
+			return input;
+		});
+		const error = alertLine(contentEl);
+		error.hidden = true;
+		const footer = modalFooter(modal);
+		new ButtonComponent(footer)
+			.setButtonText("Cancel")
+			.onClick(() => modal.close());
+		const button = new ButtonComponent(footer)
+			.setButtonText(confirm)
+			.setCta()
+			.onClick(() => void finish());
+		return modal;
+	}, null);
+}
+
+function passwordField(parent: HTMLElement, label: string): HTMLInputElement {
 	let input!: HTMLInputElement;
-	new Setting(modal.contentEl).setName(label).addText((t) => {
+	new Setting(parent).setName(label).addText((t) => {
 		input = t.inputEl;
-		t.inputEl.type = "password";
-		t.inputEl.setAttr("aria-label", label);
-		t.onChange(onChange);
-		onEnter(t.inputEl, onSubmit);
+		input.type = "password";
+		input.setAttr("aria-label", label);
 	});
 	return input;
 }
 
-function cancelAndConfirm(
-	modal: Modal,
-	confirmLabel: string,
-	cancel: () => void,
-	submit: () => void,
-): void {
-	const footer = modalFooter(modal);
-	new ButtonComponent(footer).setButtonText("Cancel").onClick(cancel);
-	new ButtonComponent(footer)
-		.setButtonText(confirmLabel)
-		.setCta()
-		.onClick(submit);
-}
-
 export function askPassphrase(app: App): Promise<string | null> {
-	return openPromiseModal<string | null>((answer) => {
-		const { modal, finish } = openFrame(
-			app,
-			answer,
-			{ icon: "lock", title: "MDSync passphrase" },
-			"Enter the encryption passphrase for this vault. It is never sent to the remote storage.",
-		);
-		let value = "";
-		const submit = (): void => {
-			if (!value) {
-				error.setText("Enter the passphrase, or cancel.");
-				return;
-			}
-			finish(value);
-		};
-		passwordField(modal, "Passphrase", (v) => (value = v), submit);
-		const error = alertLine(modal.contentEl);
-		cancelAndConfirm(modal, "Continue", () => finish(null), submit);
-		return modal;
-	}, null);
+	return openPasswordModal(app, {
+		head: { icon: "lock", title: "MDSync passphrase" },
+		text: "Enter the encryption passphrase for this vault. It is never sent to the remote storage.",
+		fields: ["Passphrase"],
+		confirm: "Continue",
+		submit: ([value]) => {
+			if (!value) throw new Error("Enter the passphrase, or cancel.");
+			return value;
+		},
+	});
 }
 
 export function askNewPassphrase(app: App): Promise<string | null> {
-	return openPromiseModal<string | null>((answer) => {
-		const { modal, finish } = openFrame(
-			app,
-			answer,
-			{ icon: "key-round", title: "Change passphrase" },
-			"Re-wraps the vault's data key under a new passphrase. Your notes are not re-encrypted, so this is instant. Every device must switch to the new passphrase afterwards.",
-		);
-		let next = "";
-		let confirm = "";
-		const submit = (): void => {
+	return openPasswordModal(app, {
+		head: { icon: "key-round", title: "Change passphrase" },
+		text: "Re-wraps the vault's data key under a new passphrase. Your notes are not re-encrypted, so this is instant. Every device must switch to the new passphrase afterwards.",
+		fields: ["New passphrase", "Confirm passphrase"],
+		confirm: "Change",
+		submit: ([next = "", again]) => {
 			const problem =
 				weakPassphrase(next) ??
-				(next === confirm ? null : "Passphrases do not match.");
-			if (problem) {
-				error.setText(problem);
-				error.hidden = false;
-				return;
-			}
-			finish(next);
-		};
-		passwordField(
-			modal,
-			"New passphrase",
-			(v) => (next = v),
-			() => (next ? confirmField.focus() : submit()),
-		);
-		const confirmField = passwordField(
-			modal,
-			"Confirm passphrase",
-			(v) => (confirm = v),
-			submit,
-		);
-		const error = alertLine(modal.contentEl);
-		error.hidden = true;
-		cancelAndConfirm(modal, "Change", () => finish(null), submit);
-		return modal;
-	}, null);
+				(next === again ? null : "Passphrases do not match.");
+			if (problem) throw new Error(problem);
+			return next;
+		},
+	});
 }

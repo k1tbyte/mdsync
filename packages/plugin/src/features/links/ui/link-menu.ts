@@ -1,23 +1,10 @@
-import { type App, type Menu, type TAbstractFile, TFile } from "obsidian";
+import type { Menu, TAbstractFile, TFile } from "obsidian";
 import { isRelayConfigured } from "@/core/settings";
-import { docKindOf } from "@/features/live";
+import { isPlainNote } from "@/features/live";
 import type { LinksHost } from "../host";
 
 import { ManageLinksModal } from "./manage-links-modal";
 import { ShareLinkModal } from "./share-link-modal";
-
-/** Excalidraw drawings are markdown on disk but render as their compressed data; the name covers unindexed ones. */
-export function isLinkable(
-	app: App,
-	file: TAbstractFile | null,
-): file is TFile {
-	return (
-		file instanceof TFile &&
-		file.extension === "md" &&
-		!file.name.endsWith(".excalidraw.md") &&
-		docKindOf(app, file) !== "drawing"
-	);
-}
 
 export function openShareLink(plugin: LinksHost, file: TFile): void {
 	if (isRelayConfigured(plugin.settings)) {
@@ -36,7 +23,7 @@ export function addLinkMenuItems(
 	plugin: LinksHost,
 	file: TAbstractFile,
 ): void {
-	if (!isLinkable(plugin.app, file)) return;
+	if (!isPlainNote(plugin.app, file)) return;
 	menu.addItem((item) =>
 		item
 			.setTitle(

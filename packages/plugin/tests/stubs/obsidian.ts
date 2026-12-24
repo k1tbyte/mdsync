@@ -71,6 +71,7 @@ export class Modal extends Stub {
 	}
 	open(): void {}
 	close(): void {}
+	onClose(): void {}
 }
 export class Plugin extends Stub {}
 export class PluginSettingTab extends Stub {
@@ -193,7 +194,13 @@ export class ItemView extends Stub {
 	scope: Scope | null = null;
 }
 export class FileView extends ItemView {}
-export class MarkdownView extends FileView {}
+export class TextFileView extends FileView {}
+export class MarkdownView extends TextFileView {}
+export class WorkspaceLeaf extends Stub {
+	setViewState(): Promise<void> {
+		return Promise.resolve();
+	}
+}
 export class Menu extends Stub {}
 
 /** Obsidian's text inputs for DOM tests: an input and its fluent setters. */
@@ -235,7 +242,6 @@ export class FileSystemAdapter extends Stub {
 }
 
 export type App = unknown;
-export type WorkspaceLeaf = unknown;
 export type ObsidianProtocolData = unknown;
 export type ViewStateResult = unknown;
 export type DataAdapter = unknown;

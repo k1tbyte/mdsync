@@ -7,6 +7,7 @@ import {
 	registerFileExplorerIndicators,
 } from "@/features/explorer";
 import { registerNoteLinkActions } from "@/features/links";
+import { registerLockedNotes } from "@/features/locked";
 import { registerNotePresence } from "@/features/note-header";
 import { MdsyncSettingTab } from "@/features/settings";
 import {
@@ -37,6 +38,7 @@ export function registerPluginUi(
 		(leaf) => new SourceControlView(leaf, plugin),
 	);
 	plugin.registerView(DIFF_VIEW_TYPE, (leaf) => new DiffView(leaf, plugin));
+	registerLockedNotes(plugin);
 	if (Platform.isMobile) {
 		// After onload: re-enabled, Obsidian gives back our emptied leaves only then, and one kept sooner doubles.
 		plugin.app.workspace.onLayoutReady(() =>

@@ -37,6 +37,7 @@ export function weakPassphrase(passphrase: string): string | null {
 export async function deriveKey(
 	passphrase: string,
 	salt: Uint8Array,
+	iterations = KDF_ITERATIONS,
 ): Promise<EncryptionKey> {
 	if (!passphrase) {
 		throw new Error("Passphrase is empty");
@@ -57,7 +58,7 @@ export async function deriveKey(
 		{
 			name: "PBKDF2",
 			salt: saltBytes,
-			iterations: KDF_ITERATIONS,
+			iterations,
 			hash: "SHA-256",
 		},
 		baseKey,

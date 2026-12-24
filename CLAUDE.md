@@ -37,6 +37,7 @@ An Obsidian community plugin that syncs a vault between devices, end-to-end encr
 | `realtime` | hub protocol, channels, grants, frames, relay worker |
 | `live` | live documents: sessions, rooms, cold sync, drawings, authors |
 | `presence` | who is where: announcements, header pill, follow, file tree marks |
+| `locked` | password-protected notes: what keeps their text off the disk, saving, format |
 | `links` | share links: snapshot, sealed format, broker, viewer |
 | `security` | secrets, envelope, device key, privacy, listener cleanup |
 | `settings-setup` | commands, settings and transfer, setup wizard, relay deploy and update |

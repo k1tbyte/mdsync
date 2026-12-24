@@ -1,15 +1,16 @@
 import { MarkdownView, type Plugin } from "obsidian";
 import { SOURCE_CONTROL_VIEW_TYPE } from "@/core/constants";
-import { notifyInfo } from "@/core/ui";
+import { attempt, notifyInfo } from "@/core/ui";
 import { type ActiveMerge, DiffView, openDiffView } from "@/features/diff";
 import {
-	isLinkable,
 	noteLinks,
 	onRelay,
 	openManageLinks,
 	openShareLink,
 	updateSharedLinks,
 } from "@/features/links";
+import { isPlainNote } from "@/features/live";
+import { newLockedNote, protectNote } from "@/features/locked";
 import {
 	canRebuild,
 	rebuildLiveNote,
@@ -195,7 +196,7 @@ export function registerCommands(
 		name: "Share this note as a link",
 		checkCallback: (checking) => {
 			const file = plugin.app.workspace.getActiveFile();
-			if (!isLinkable(plugin.app, file)) return false;
+			if (!isPlainNote(plugin.app, file)) return false;
 			if (!checking) openShareLink(plugin, file);
 			return true;
 		},
@@ -220,6 +221,33 @@ export function registerCommands(
 		id: "manage-note-links",
 		name: "Manage share links",
 		callback: () => openManageLinks(plugin),
+	});
+
+	plugin.addCommand({
+		id: "protect-note",
+		name: "Protect this note with a password",
+		checkCallback: (checking) => {
+			const file = plugin.app.workspace.getActiveFile();
+			if (!isPlainNote(plugin.app, file)) return false;
+			if (!checking) {
+				attempt(protectNote(plugin.app, file), "Could not protect the note");
+			}
+			return true;
+		},
+	});
+
+	plugin.addCommand({
+		id: "new-locked-note",
+		name: "New locked note",
+		callback: () => {
+			const { fileManager, workspace } = plugin.app;
+			const near = workspace.getActiveFile()?.path ?? "";
+			const { path } = fileManager.getNewFileParent(near);
+			attempt(
+				newLockedNote(plugin.app, path === "/" ? "" : path),
+				"Could not create the locked note",
+			);
+		},
 	});
 
 	plugin.addCommand({

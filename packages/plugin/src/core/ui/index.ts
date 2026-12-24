@@ -24,7 +24,11 @@ export {
 	renderModalHead,
 } from "./modal-frame";
 export { openChoiceModal, openConfirmModal } from "./modals/confirm-modal";
-export { askNewPassphrase, askPassphrase } from "./modals/passphrase-modal";
+export {
+	askNewPassphrase,
+	askPassphrase,
+	openPasswordModal,
+} from "./modals/passphrase-modal";
 export { openPromiseModal } from "./modals/promise-modal";
 export { openPromptModal } from "./modals/prompt-modal";
 export {

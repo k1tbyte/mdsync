@@ -32,6 +32,7 @@ MDSync syncs your vault through an S3 bucket, a WebDAV server or Google Drive. T
 - Renames and moves sync as moves.
 - Big files go up in parts, so a small edit to one moves only the parts that changed.
 - [Change marks in the editor](#change-marks-in-the-editor) for lines changed since the last sync.
+- [Locked notes](#locked-notes): a password of its own for a note, asked each time you open it.
 - [Ignore rules](#ignore-rules): a shared `syncignore.md`, patterns per device, symlinks and a size limit.
 - [Obsidian settings sync](#obsidian-settings-sync): hotkeys, plugins, snippets and themes, per device.
 
@@ -142,6 +143,15 @@ The gutter marks lines added, changed or removed since the last sync. Click a ma
 ![Marks appear while typing; one change is reverted from its popup, another pushed alone](docs/demos/marks.webp)
 
 </details>
+
+### Locked notes
+
+**MDSync: Protect with password** in a note's menu encrypts that note with a password of its own. It becomes a `.mdlock` file, which looks the same on every device, in your storage and in history: encrypted. Opening it asks for the password, then it edits like any other note. It locks again when you close it, select the lock in its header, or leave it alone for 5 minutes. The same menu changes or removes the password.
+
+- A forgotten password cannot be recovered: MDSync stores it nowhere.
+- Versions from before stay readable in [history](#history) and in Obsidian's File recovery, and links you shared keep working. **New locked note** creates a note that was never readable.
+- The file name and attached files stay readable. Search, tags and links in the graph do not see the text, and live editing and share links are not available for the note.
+- While a note is open, other plugins can read it, as they can read any open note.
 
 ### Ignore rules
 
@@ -317,6 +327,7 @@ A link is a copy: later edits do not reach it until you update it. Anyone who ha
 - **Forget cached passphrase**.
 - **Manage sharing**: the sharing window of the open file's shared folder.
 - **Accept shared folder invite**.
+- **Protect this note with a password** / **New locked note**.
 - **Share this note as a link** / **Update share links of this note** / **Manage share links**.
 - **Show relay status**: relay state per space and who is in shared notes.
 - **Show live menu of this note**.

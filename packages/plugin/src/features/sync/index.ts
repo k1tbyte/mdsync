@@ -1,3 +1,4 @@
+export { freeConflictCopyPath } from "./apply/conflict-copy";
 export { registerScheduler } from "./automation/scheduler";
 export {
 	bytesToText,

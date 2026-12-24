@@ -11,7 +11,6 @@ export { SharedLinks } from "./shared-links";
 export { updateSharedLinks } from "./ui/link-actions";
 export {
 	addLinkMenuItems,
-	isLinkable,
 	openManageLinks,
 	openShareLink,
 } from "./ui/link-menu";

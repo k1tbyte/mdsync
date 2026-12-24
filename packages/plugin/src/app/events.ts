@@ -1,6 +1,7 @@
 import { type Plugin, TFile, TFolder } from "obsidian";
 import { reportWarning } from "@/core/shared";
 import { addLinkMenuItems } from "@/features/links";
+import { addLockedMenuItems } from "@/features/locked";
 import { addHistoryMenuItems } from "@/features/source-control";
 import { addShareMenuItem } from "@/features/spaces";
 import type { StatePersister } from "@/features/sync";
@@ -15,6 +16,7 @@ export function registerWorkspaceMenus(plugin: Plugin & PluginHost): void {
 			addIgnoreMenuItem(menu, plugin, file.path, folder, "MDSync: ");
 			addPushMenuItem(menu, plugin, file.path, folder);
 			addLinkMenuItems(menu, plugin, file);
+			addLockedMenuItems(menu, plugin.app, file);
 			if (folder && !file.isRoot()) addShareMenuItem(menu, plugin, file.path);
 			addHistoryMenuItems(
 				menu,

@@ -1,0 +1,48 @@
+.mdsync-lock-screen {
+	display: none;
+}
+
+.mdsync-locked > .mdsync-lock-screen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	padding: var(--size-4-4);
+	padding-bottom: max(var(--size-4-4), var(--mdsync-bottom-clearance));
+}
+
+.mdsync-locked > :not(.mdsync-lock-screen) {
+	display: none;
+}
+
+.mdsync-lock-icon {
+	--icon-size: 32px;
+
+	color: var(--text-muted);
+}
+
+.mdsync-lock-title {
+	color: var(--text-normal);
+	font-size: var(--font-ui-large);
+	font-weight: var(--font-semibold);
+}
+
+.mdsync-lock-form {
+	display: flex;
+	gap: var(--size-4-2);
+	width: 100%;
+	max-width: 320px;
+}
+
+.mdsync-lock-form input {
+	flex: 1;
+	min-width: 0;
+}
+
+.mdsync-lock-screen .mod-warning {
+	min-height: var(--line-height-normal);
+	margin: 0;
+	text-align: center;
+}

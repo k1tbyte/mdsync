@@ -1,4 +1,5 @@
 import { ButtonComponent } from "obsidian";
+import { isLockedPath } from "@/features/locked";
 import { EDiffDirection } from "@/features/sync";
 import type { DiffHeaderActions, DiffHeaderState } from "./header";
 
@@ -29,12 +30,12 @@ export function renderActionBar(
 		new ButtonComponent(buttons)
 			.setButtonText("Accept remote")
 			.onClick(actions.acceptRemote);
-		if (!state.isBinary) {
-			if (state.remotePresent) {
-				new ButtonComponent(buttons)
-					.setButtonText("Keep both versions")
-					.onClick(actions.keepBothVersions);
-			}
+		// Nobody but its reader can merge a sealed note: both versions open with the password.
+		const readable = !state.isBinary || isLockedPath(state.path);
+		if (readable && state.remotePresent) {
+			new ButtonComponent(buttons)
+				.setButtonText("Keep both versions")
+				.onClick(actions.keepBothVersions);
 		}
 		if (state.mergeable) {
 			new ButtonComponent(buttons)

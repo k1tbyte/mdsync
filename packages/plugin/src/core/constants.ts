@@ -47,6 +47,11 @@ export const SOURCE_CONTROL_VIEW_TYPE = "mdsync-source-control";
 
 export const DIFF_VIEW_TYPE = "mdsync-diff";
 
+/** A password-protected note: its file holds only a sealed text. */
+export const LOCKED_NOTE_EXTENSION = "mdlock";
+
+export const LOCKED_NOTE_VIEW_TYPE = "mdsync-locked-note";
+
 export const STORAGE_CHANGED_REASON = "Storage backend changed.";
 
 /** How long live edits wait after a send, by speed: each send is a row the relay writes. */

@@ -3,6 +3,7 @@ const DOMAINS = [
 	"storage",
 	"sync",
 	"live",
+	"locked",
 	"presence",
 	"spaces",
 	"links",

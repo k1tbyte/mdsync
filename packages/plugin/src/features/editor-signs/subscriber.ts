@@ -1,4 +1,5 @@
 import { type EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
+import { isLockedPath } from "@/features/locked";
 
 import { shouldRedeliverBaseline } from "./marks";
 import type { SignsProvider } from "./provider";
@@ -13,7 +14,8 @@ export const subscriberPlugin = (provider: SignsProvider) =>
 		class {
 			constructor(private readonly view: EditorView) {
 				const path = pathFromState(view.state);
-				if (path) provider.registerView(view, path);
+				// Its baseline is the sealed text: "Push hunk" would push the readable one.
+				if (path && !isLockedPath(path)) provider.registerView(view, path);
 			}
 
 			update(u: ViewUpdate): void {

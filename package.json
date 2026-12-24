@@ -34,6 +34,7 @@
 		"e2e:note-switch": "pnpm build && jiti tests/e2e/note-switch.ts",
 		"e2e:history": "pnpm build && jiti tests/e2e/history.ts",
 		"e2e:phone": "pnpm build && jiti tests/e2e/phone.ts",
+		"e2e:locked": "pnpm build && jiti tests/e2e/locked.ts",
 		"prepare": "husky"
 	},
 	"devDependencies": {

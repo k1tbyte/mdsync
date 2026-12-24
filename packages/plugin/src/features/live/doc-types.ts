@@ -1,4 +1,4 @@
-import type { App, TFile } from "obsidian";
+import { type App, type TAbstractFile, TFile } from "obsidian";
 import { DRAWING_KEY } from "@/core/drawing";
 
 export type LiveDocKind = "text" | "drawing";
@@ -32,6 +32,19 @@ export function docKindOf(app: App, file: TFile): LiveDocKind | null {
 	return cache.frontmatter && DRAWING_KEY in cache.frontmatter
 		? "drawing"
 		: "text";
+}
+
+/** A note to read as text: Excalidraw's drawings are not, and the name tells one Obsidian has not indexed. */
+export function isPlainNote(
+	app: App,
+	file: TAbstractFile | null,
+): file is TFile {
+	return (
+		file instanceof TFile &&
+		file.extension === LIVE_EXTENSION &&
+		!file.name.endsWith(".excalidraw.md") &&
+		docKindOf(app, file) !== "drawing"
+	);
 }
 
 /** How a file goes live, or null: not a live kind, or too large. */

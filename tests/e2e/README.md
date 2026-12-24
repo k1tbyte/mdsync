@@ -33,6 +33,7 @@ Each Obsidian gets its own user-data dir and temp vault, trusts it and loads the
 | `pnpm e2e:live-drawing` | Excalidraw (latest release cached in temp/e2e-plugins): concurrent shapes/deletion, pointer, zoom differences, disk sync with live off |
 | `pnpm e2e:history` | Six S3 pushes, pin, Timeline calendar/groups/session/filter, history settings and Activity card. Ports 8850, 9250; shots use `E2E_SHOTS_DIR` (default temp/e2e-shots) |
 | `pnpm e2e:phone` | Source control and diff at 390/320 px under stand-ins for Obsidian 1.16's native phone controls, and without them: every button in reach, bar hiding on scroll. Needs 1.16 or newer (`OBSIDIAN_ASAR`). Ports 9260, 8860; shots always saved |
+| `pnpm e2e:locked` | Password-protected note on two devices: protect, edit, mode switches, outside change, idle lock, changed and removed password, a rename and a failed write with unsaved typing, while the vault and the whole Obsidian profile are searched for its text. Run it first against a new Obsidian. Ports 9270, 9271, 8870 (`CDP_PORT`, `S3_PORT`) |
 | `pnpm e2e:note-switch` | Slow read/focus change while switching shared live notes: text, change signs and live header stay with their note |
 
 ## Writing a scenario

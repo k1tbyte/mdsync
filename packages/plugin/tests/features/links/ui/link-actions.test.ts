@@ -29,7 +29,6 @@ vi.mock("@/features/note-header/live-actions", () => ({
 	toggleAuthors: vi.fn(),
 }));
 vi.mock("@/features/links/ui/link-menu", () => ({
-	isLinkable: vi.fn(),
 	openManageLinks: vi.fn(),
 	openShareLink: vi.fn(),
 }));

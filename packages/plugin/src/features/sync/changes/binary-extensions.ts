@@ -1,3 +1,5 @@
+import { LOCKED_NOTE_EXTENSION } from "@/core/constants";
+
 /** Always-binary extensions, so a diff side is classified without loading the file (e.g. a large video). */
 export const KNOWN_BINARY_EXTENSIONS: ReadonlySet<string> = new Set([
 	// Images
@@ -85,4 +87,6 @@ export const KNOWN_BINARY_EXTENSIONS: ReadonlySet<string> = new Set([
 	"sqlite3",
 	"pickle",
 	"parquet",
+	// Sealed text: a diff or a merge of it means nothing
+	LOCKED_NOTE_EXTENSION,
 ]);
