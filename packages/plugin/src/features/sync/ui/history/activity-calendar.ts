@@ -60,10 +60,10 @@ export function renderActivityCalendar(
 		onPick?.(day);
 	};
 	grid.addEventListener("click", (event) => {
-		const cell =
-			event.target instanceof Element
-				? event.target.closest<HTMLElement>("[data-day]")
-				: null;
+		const target = event.targetNode;
+		const cell = target?.instanceOf(Element)
+			? target.closest<HTMLElement>("[data-day]")
+			: null;
 		if (cell) pick(cell);
 	});
 	if (onPick) makeRoving(grid, cells, ringed ?? cells[cells.length - 1], pick);

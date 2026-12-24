@@ -130,6 +130,10 @@ class BadgeElement {
 
 	constructor(private readonly parent?: BadgeElement) {}
 
+	instanceOf(type: unknown) {
+		return type === BadgeElement;
+	}
+
 	createSpan({
 		cls,
 		attr = {},
@@ -266,7 +270,7 @@ describe("published badges", () => {
 		const event = {
 			type,
 			...(key ? { key } : {}),
-			target: badge.children[0],
+			targetNode: badge.children[0],
 			preventDefault: vi.fn(),
 			stopPropagation: vi.fn(),
 		};
@@ -283,7 +287,7 @@ describe("published badges", () => {
 		const event = {
 			type: "keydown",
 			key: "ArrowDown",
-			target: badge,
+			targetNode: badge,
 			preventDefault: vi.fn(),
 			stopPropagation: vi.fn(),
 		};

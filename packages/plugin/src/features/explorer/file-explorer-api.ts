@@ -23,14 +23,13 @@ export function readFileExplorer(
 ): FileExplorerRows | null {
 	const view: FileExplorerView | undefined =
 		workspace.getLeavesOfType("file-explorer")[0]?.view;
-	const container = view?.containerEl;
-	if (!view || !(container instanceof HTMLElement)) return null;
+	if (!view) return null;
 	const items = view.fileItems;
 	if (!items || typeof items !== "object" || Array.isArray(items)) return null;
 
 	const byPath = items as Record<string, unknown>;
 	return {
-		containerEl: container,
+		containerEl: view.containerEl,
 		row: (path) =>
 			Object.hasOwn(byPath, path) ? rowTarget(byPath[path]) : null,
 		paths: () => Object.keys(byPath),
@@ -44,9 +43,9 @@ export function readFileExplorer(
 export function readFileExplorerContainer(
 	workspace: Workspace,
 ): HTMLElement | null {
-	const container =
-		workspace.getLeavesOfType("file-explorer")[0]?.view.containerEl;
-	return container instanceof HTMLElement ? container : null;
+	return (
+		workspace.getLeavesOfType("file-explorer")[0]?.view.containerEl ?? null
+	);
 }
 
 function rowTarget(item: unknown): HTMLElement | null {

@@ -178,10 +178,10 @@ export class HubLink {
 			else if (!this.connecting) void this.openSocket();
 		};
 		window.addEventListener("online", retry, { signal });
-		document.addEventListener(
+		window.document.addEventListener(
 			"visibilitychange",
 			() => {
-				if (document.visibilityState === "visible") retry();
+				if (window.document.visibilityState === "visible") retry();
 			},
 			{ signal },
 		);

@@ -6,7 +6,7 @@ import { browserKeys } from "./link/keys";
 import { LinkSession } from "./link/session";
 import { createView } from "./view";
 
-const root = document.getElementById("app");
+const root = window.document.getElementById("app");
 if (root) {
 	const link = parseLinkLocation(location.pathname, location.hash);
 	let session: LinkSession | null = null;

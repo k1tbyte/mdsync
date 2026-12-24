@@ -54,7 +54,7 @@ export function createStepper(parent: HTMLElement): Stepper {
 			}
 			items.forEach((item, index) => {
 				const step = list.children[index];
-				if (step instanceof HTMLElement) paintStep(step, item);
+				if (step?.instanceOf(HTMLElement)) paintStep(step, item);
 			});
 		},
 	};

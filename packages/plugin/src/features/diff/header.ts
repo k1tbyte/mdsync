@@ -107,7 +107,7 @@ export function renderDiffFrame(
 		: null;
 	panel?.mount({ ...hosts, pending, save });
 	if (
-		focused instanceof HTMLElement &&
+		focused?.instanceOf(HTMLElement) &&
 		focused.isConnected &&
 		focused !== header.doc.activeElement
 	) {

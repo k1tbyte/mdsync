@@ -10,7 +10,7 @@ export function redrawOnPhoneChange(
 		phone = Platform.isPhone;
 		redraw();
 	});
-	observer.observe(document.body, {
+	observer.observe(window.document.body, {
 		attributes: true,
 		attributeFilter: ["class"],
 	});

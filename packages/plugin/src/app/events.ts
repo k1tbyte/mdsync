@@ -59,8 +59,8 @@ export function registerStatePersistenceFlush(
 			.catch((err) => reportWarning("Could not save the sync state.", err));
 	};
 
-	plugin.registerDomEvent(document, "visibilitychange", () => {
-		if (document.visibilityState === "hidden") flush();
+	plugin.registerDomEvent(window.document, "visibilitychange", () => {
+		if (window.document.visibilityState === "hidden") flush();
 	});
 	plugin.registerDomEvent(window, "beforeunload", flush);
 }

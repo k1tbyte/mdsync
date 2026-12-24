@@ -63,12 +63,13 @@ export function badgeActivation(
 	const showTip = tapTooltip();
 	return (event) => {
 		if ("key" in event && event.key !== "Enter" && event.key !== " ") return;
-		if (!(event.target instanceof Element)) return;
-		const share = event.target.closest(SHARE_BADGE);
-		const published = event.target.closest(PUBLISHED_BADGE);
+		const target = event.targetNode;
+		if (!target?.instanceOf(Element)) return;
+		const share = target.closest(SHARE_BADGE);
+		const published = target.closest(PUBLISHED_BADGE);
 		const mark =
 			!share && !published && event.type === "click" && Platform.isMobile
-				? event.target.closest(TAP_BADGES)
+				? target.closest(TAP_BADGES)
 				: null;
 		if (!share && !published && !mark) return;
 		event.preventDefault();

@@ -39,11 +39,9 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.9",
-		"@eslint/js": "^9.39.5",
-		"@eslint/json": "0.14.0",
 		"@mdsync/protocol": "workspace:*",
 		"eslint": "^9.39.5",
-		"eslint-plugin-obsidianmd": "0.4.2",
+		"eslint-plugin-obsidianmd": "0.6.0",
 		"husky": "^9.1.7",
 		"jiti": "^2.7.0",
 		"lz-string": "^1.5.0",

@@ -29,6 +29,22 @@ if (g.localStorage === undefined) {
 	};
 }
 
+// What Obsidian adds to every node and event, so code works in its popout windows too.
+if (typeof Node !== "undefined") {
+	Node.prototype.instanceOf = function <T>(
+		this: Node,
+		type: new () => T,
+	): boolean {
+		return this instanceof type;
+	} as typeof Node.prototype.instanceOf;
+	Object.defineProperty(UIEvent.prototype, "targetNode", {
+		configurable: true,
+		get(this: UIEvent) {
+			return this.target instanceof Node ? this.target : null;
+		},
+	});
+}
+
 // Resolves setTimeout at call time, so fake timers drive frames too.
 if (g.requestAnimationFrame === undefined) {
 	g.requestAnimationFrame = (cb: () => void) => setTimeout(cb, 0);

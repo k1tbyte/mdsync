@@ -115,10 +115,10 @@ export class SearchBar implements Panel {
 			event.preventDefault();
 			return;
 		}
-		if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement))
-			return;
+		const field = event.targetNode;
+		if (event.key !== "Enter" || !field?.instanceOf(HTMLInputElement)) return;
 		event.preventDefault();
-		if (event.target === this.replace?.inputEl) replaceNext(this.view);
+		if (field === this.replace?.inputEl) replaceNext(this.view);
 		else if (event.shiftKey) findPrevious(this.view);
 		else findNext(this.view);
 	}

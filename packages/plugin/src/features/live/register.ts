@@ -122,12 +122,12 @@ function refreshOnChanges(
 function flushAgreedWhenLeaving(agreed: AgreedTexts): () => void {
 	const flush = () => void agreed.flush();
 	const flushWhenHidden = () => {
-		if (document.visibilityState === "hidden") flush();
+		if (window.document.visibilityState === "hidden") flush();
 	};
-	document.addEventListener("visibilitychange", flushWhenHidden);
+	window.document.addEventListener("visibilitychange", flushWhenHidden);
 	window.addEventListener("beforeunload", flush);
 	return () => {
-		document.removeEventListener("visibilitychange", flushWhenHidden);
+		window.document.removeEventListener("visibilitychange", flushWhenHidden);
 		window.removeEventListener("beforeunload", flush);
 	};
 }

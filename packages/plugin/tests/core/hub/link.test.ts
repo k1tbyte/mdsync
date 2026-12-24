@@ -49,17 +49,17 @@ beforeEach(async () => {
 	vi.useFakeTimers();
 	vi.stubGlobal("WebSocket", FakeSocket);
 	vi.spyOn(Math, "random").mockReturnValue(1);
+	documentEvents = Object.assign(new EventTarget(), {
+		visibilityState: "visible",
+	});
 	windowEvents = Object.assign(new EventTarget(), {
 		setTimeout,
 		clearTimeout,
 		setInterval,
 		clearInterval,
-	}) as typeof windowEvents;
-	documentEvents = Object.assign(new EventTarget(), {
-		visibilityState: "visible",
-	});
+		document: documentEvents,
+	}) as unknown as typeof windowEvents;
 	vi.stubGlobal("window", windowEvents);
-	vi.stubGlobal("document", documentEvents);
 	vi.spyOn(windowEvents, "addEventListener");
 	FakeSocket.opened = [];
 	link = new HubLink({
