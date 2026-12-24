@@ -3,6 +3,25 @@
 This file is the source of truth for release notes: the section of a version becomes the notes of its GitHub release.
 The newest section must match `version` in `manifest.json`. Headings are `## [x.y.z] - YYYY-MM-DD`, then `### Important`, `### Features`, `### Improvements` and `### Fixes` as needed. Write for users, in plain sentences, not commit titles.
 
+## [1.6.0] - 2026-12-24
+
+### Features
+
+- **Locked notes.** **MDSync: Protect with password** in a note's menu encrypts it with a password of its own. The note stays encrypted on every device and in your storage until you open it and enter the password, and it locks again when you close it, select the lock in its header or leave it alone for 5 minutes. Update MDSync on every device to open locked notes there. A forgotten password cannot be recovered, and versions saved before stay readable in the history.
+- **New locked note**, a command and an item in a folder's menu, creates a note that was never readable.
+
+### Improvements
+
+- On a phone, **Push** and **Pull** slide away while you scroll down a list and come back when you scroll up, tap or reach the end.
+- The diff header on a phone takes two rows: the file and its tools, then the changes and the arrows between them. The file name moved into Obsidian's own header.
+- Changes fit narrow phone screens instead of running past the edge.
+
+### Fixes
+
+- Obsidian 1.16's new phone interface no longer covers the diff's **Back** and search buttons or **Push** and **Pull** in the sidebar.
+- With that interface, the people in a shared note show in its header again, their menu reads names without a stray initial, and tapping a file's mark in the file list explains it.
+- **Enter** in the diff's search and picking a day in the activity calendar now work in a separate Obsidian window too.
+
 ## [1.5.1] - 2026-11-03
 
 ### Improvements
